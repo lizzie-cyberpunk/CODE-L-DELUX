@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code L | Web Upgrade & Creation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #4169E1, #1E3A8A);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #333;
+      transition: background 0.5s ease;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    nav {
+      background-color: #1E3A8A;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #a8ffb0;
+    }
+
+    header, footer {
+      background-color: #1E3A8A;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #4169E1;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    section {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card, .contact, .quote-section, .payment-section, .testimonial, .package-table {
+      background: #ffffff;
+      color: #333;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      margin: 2rem auto;
+      max-width: 600px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .card {
+      width: 280px;
+      text-align: center;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #4169E1;
+    }
+
+    button, .contact-float, .theme-toggle {
+      background-color: #4169E1;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover, .contact-float:hover, .theme-toggle:hover {
+      background-color: #274bbf;
+      transform: scale(1.05);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      box-shadow: 0 0 5px #4169E1;
+      outline: none;
+    }
+
+    .contact-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #4169E1;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+    }
+
+    .light-mode {
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    .light-mode header, .light-mode footer, .light-mode nav {
+      background-color: #0078D7;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1rem;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background-color: #4169E1;
+      color: white;
+    }
+
+    blockquote {
+      background: #f9f9f9;
+      padding: 1rem;
+      border-left: 5px solid #4169E1;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#services">Home</a>
+    <a href="#quote">Quote</a>
+    <a href="#packages">Packages</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#payment">Payment</a>
+  </nav>
+
+  <header>
+    <h1>Code L</h1>
+    <p>Upgrade your website or build a new one from scratch</p>
+  </header>
+
+  <section id="services" class="services">
+    <div class="card">
+      <h3>Website Upgrades</h3>
+      <p>Modernize your existing site with responsive design, faster load times, and improved branding.</p>
+    </div>
+    <div class="card">
+      <h3>New Website Creation</h3>
+      <p>Launch a stunning new site tailored to your business or personal brand.</p>
+    </div>
+    <div class="card">
+      <h3>Consultation</h3>
+      <p>Get expert advice on design, functionality, and user experience improvements.</p>
+    </div>
+  </section>
+
+  <section id="quote" class="quote-section">
+    <h2>Get a Quick Quote</h2>
+    <label>Choose Package:</label>
+    <select id="packageType">
+      <option value="standard">Standard – R50</option>
+      <option value="premium">Premium – R100</option>
+    </select>
+
+    <label>Urgency:</label>
+    <select id="urgency">
+      <option value="standard">Standard (2–3 weeks)</option>
+      <option value="rush">Rush (1 week)</option>
+    </select>
+
+    <button onclick="generateQuote()">Generate Quote</button>
+    <div id="quoteResult" style="margin-top:1rem;"></div>
+  </section>
+
+  <section id="packages" class="package-table">
+    <h2>Our Packages</h2>
+    <table>
+      <tr>
+        <th>Package</th>
+        <th>Features</th>
+        <th>Price</th>
+      </tr>
+      <tr>
+        <td>Standard</td>
+        <td>Basic site, mobile-friendly</td>
+        <td>R50</td>
+      </tr>
+      <tr>
+        <td>Premium</td>
+        <td>Full site, branding, SEO</td>
+        <td>R100</td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="testimonials" class="testimonial">
+    <h2>Client Testimonials</h2>
+    <blockquote>
+      “Code L transformed our outdated site into a sleek, modern platform. Highly recommended!”<br>
+      <cite>— Thabo M., Small Business Owner</cite>
+    </blockquote>
+    <blockquote>
+      “Professional, fast, and affordable. The branding package was a game-changer.”<br>
+      <cite>— Lerato K., Freelancer</cite>
+    </blockquote>
+  </section>
+
+  <section id="payment" class="payment-section">
+    <h2>Secure Payment</h2>
+    <form id="paymentForm">
+      <label for="name">Cardholder Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="cardNumber">Card Number:</label>
+      <input type="text" id="cardNumber" name="cardNumber" maxlength="16" required>
+
+      <label for="expiry">Expiry Date (MM/YY):</label>
+      <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required>
+
+      <label for
